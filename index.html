@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>🐾 HuuDatDev | Winter Cloud Shop</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&family=Fredoka+One&family=Pacifico&family=Dancing+Script:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Quicksand", sans-serif;
+        background: radial-gradient(
+          circle at 10% 20%,
+          #0f0c29,
+          #302b63,
+          #24243e
+        );
+        color: #fff;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      .animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(125deg, #ff9a9e, #fad0c4, #fad0c4, #ffdde1);
+        background-size: 400% 400%;
+        animation: gradientFlow 15s ease infinite;
+        z-index: -2;
+        opacity: 0.25;
+      }
+      @keyframes gradientFlow {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 200, 220, 0.6);
+        border-radius: 2rem;
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        transition: all 0.2s;
+      }
+      .btn-glow {
+        background: linear-gradient(135deg, #ff6a88, #ff99ac);
+        border: none;
+        border-radius: 3rem;
+        padding: 0.8rem 1.8rem;
+        font-weight: bold;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+        letter-spacing: 1px;
+      }
+      .btn-glow:hover {
+        transform: scale(1.03);
+        box-shadow: 0 0 25px #ff69b4;
+      }
+      .dog-loader-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #1a1a2ecc;
+        backdrop-filter: blur(8px);
+        z-index: 10000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        transition: opacity 0.2s ease;
+        visibility: hidden;
+        opacity: 0;
+      }
+      .dog-loader-overlay.active {
+        visibility: visible;
+        opacity: 1;
+      }
+      .dog-loader {
+        text-align: center;
+        animation: bounceDog 0.6s infinite alternate;
+      }
+      .dog-loader i {
+        font-size: 90px;
+        filter: drop-shadow(0 0 15px #ffa5c0);
+        color: #ffc0cb;
+      }
+      @keyframes bounceDog {
+        0% {
+          transform: translateY(0px);
+        }
+        100% {
+          transform: translateY(-20px);
+        }
+      }
+      .floating-heart {
+        position: fixed;
+        bottom: -20px;
+        font-size: 1.5rem;
+        pointer-events: none;
+        z-index: 9999;
+        animation: floatUp 6s linear forwards;
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+      nav {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 92%;
+        max-width: 1300px;
+        background: rgba(10, 10, 30, 0.75);
+        backdrop-filter: blur(15px);
+        border-radius: 60px;
+        padding: 0.4rem 1rem;
+        z-index: 1000;
+        border: 1px solid rgba(255, 180, 200, 0.8);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+      .logo {
+        font-family: "Pacifico", cursive;
+        font-size: 1.5rem;
+        background: linear-gradient(135deg, #ffdde1, #ff9a9e);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .logo:hover {
+        filter: drop-shadow(0 0 6px #ff88aa);
+      }
+      .nav-links a {
+        color: #ffe6f0;
+        font-weight: 600;
+        margin: 0 0.7rem;
+        font-size: 0.9rem;
+        transition: 0.2s;
+        cursor: pointer;
+        text-decoration: none;
+        position: relative;
+      }
+      .nav-links a:hover {
+        color: #ffb3c6;
+        text-shadow: 0 0 8px #ff88aa;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        left: 0;
+        width: 0%;
+        height: 2px;
+        background: #ff88bb;
+        transition: 0.3s;
+      }
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+      .wallet-card {
+        background: rgba(255, 215, 230, 0.25);
+        border-radius: 40px;
+        padding: 0.4rem 1rem;
+        font-weight: bold;
+        font-size: 0.85rem;
+        backdrop-filter: blur(4px);
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .wallet-card:hover {
+        background: rgba(255, 200, 220, 0.4);
+        transform: scale(1.02);
+      }
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+      .product-card {
+        background: rgba(30, 25, 55, 0.65);
+        backdrop-filter: blur(12px);
+        border-radius: 2rem;
+        padding: 1.6rem;
+        transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        border: 1px solid rgba(255, 160, 190, 0.5);
+        cursor: pointer;
+      }
+      .product-card:hover {
+        transform: translateY(-10px);
+        border-color: #ff88bb;
+        box-shadow: 0 25px 35px -12px rgba(255, 100, 150, 0.5);
+        background: rgba(40, 35, 70, 0.75);
+      }
+      .filter-btn {
+        background: rgba(255, 210, 230, 0.2);
+        border: 1px solid #ffb6c7;
+        border-radius: 40px;
+        padding: 0.6rem 1.4rem;
+        font-weight: 600;
+        transition: 0.2s;
+        cursor: pointer;
+        color: white;
+      }
+      .filter-btn.active,
+      .filter-btn:hover {
+        background: linear-gradient(135deg, #ff88aa, #ff5e8e);
+        border-color: transparent;
+        box-shadow: 0 5px 12px #ff5e8e;
+      }
+      .history-item {
+        background: rgba(255, 220, 240, 0.12);
+        border-radius: 1.5rem;
+        padding: 1rem 1.5rem;
+        margin-bottom: 1rem;
+        border-left: 6px solid #ff88bb;
+        backdrop-filter: blur(4px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        transition: 0.2s;
+      }
+      .download-btn {
+        background: #ff7aa2;
+        border: none;
+        border-radius: 40px;
+        padding: 0.4rem 1.2rem;
+        font-weight: bold;
+        color: white;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .download-btn:hover {
+        background: #ff5e8e;
+        transform: scale(1.02);
+      }
+      .chatbot-widget {
+        position: fixed;
+        bottom: 100px;
+        right: 20px;
+        width: 340px;
+        z-index: 10001;
+        display: none;
+      }
+      .chatbot-window {
+        background: rgba(20, 15, 45, 0.96);
+        backdrop-filter: blur(18px);
+        border-radius: 2rem;
+        border: 1px solid #ff99cc;
+        overflow: hidden;
+      }
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(20px);
+        z-index: 20000;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-content {
+        background: rgba(30, 25, 60, 0.92);
+        border-radius: 2rem;
+        padding: 2rem;
+        max-width: 500px;
+        width: 90%;
+        border: 1px solid #ff88bb;
+      }
+      input,
+      textarea,
+      select {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid #ffb7c7;
+        border-radius: 2rem;
+        padding: 0.8rem 1rem;
+        color: white;
+        width: 100%;
+        margin: 0.5rem 0;
+        transition: 0.2s;
+      }
+      input:focus,
+      textarea:focus {
+        border-color: #ff88bb;
+        outline: none;
+        box-shadow: 0 0 8px #ff88aa;
+      }
+      .error-msg {
+        color: #ff8888;
+        font-size: 0.85rem;
+        margin: 0.5rem 0;
+        padding: 0.5rem;
+        background: rgba(255, 0, 0, 0.2);
+        border-radius: 1rem;
+        text-align: center;
+      }
+      footer {
+        background: #0a071a;
+        padding: 2rem;
+        text-align: center;
+        border-top: 1px solid #ff88bb60;
+        margin-top: 3rem;
+      }
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        }
+        .chatbot-widget {
+          width: 300px;
+        }
+      }
+      section {
+        scroll-margin-top: 110px;
+        transition: all 0.2s;
+      }
+      .section-title {
+        font-family: "Dancing Script", cursive;
+        font-size: 2.2rem;
+        text-shadow: 0 0 8px #ff88aa;
+      }
+      .big-announce {
+        background: rgba(15, 20, 45, 0.7);
+        backdrop-filter: blur(20px);
+        border-radius: 2rem;
+        padding: 2rem;
+        margin: 1rem auto 2rem;
+        max-width: 1300px;
+        border: 1px solid rgba(255, 180, 200, 0.6);
+        box-shadow:
+          0 25px 45px -12px rgba(0, 0, 0, 0.5),
+          0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+        transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        position: relative;
+        overflow: hidden;
+      }
+      .big-announce::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          circle at 20% 30%,
+          rgba(255, 136, 187, 0.15),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .big-announce:hover {
+        transform: translateY(-5px);
+        border-color: #ff99bb;
+        box-shadow:
+          0 35px 55px -15px rgba(0, 0, 0, 0.6),
+          0 0 0 1px rgba(255, 200, 220, 0.3) inset;
+      }
+      .announce-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 1.8rem;
+        border-bottom: 2px solid rgba(255, 136, 187, 0.5);
+        padding-bottom: 0.8rem;
+      }
+      .announce-header i {
+        font-size: 2.5rem;
+        background: linear-gradient(135deg, #ffb3c6, #ff6a88);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: pulseIcon 2s infinite;
+      }
+      @keyframes pulseIcon {
+        0% {
+          opacity: 0.8;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.05);
+          text-shadow: 0 0 10px #ff88bb;
+        }
+        100% {
+          opacity: 0.8;
+          transform: scale(1);
+        }
+      }
+      .announce-header h2 {
+        font-size: 1.9rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #fff, #ffd9e6);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        letter-spacing: -0.5px;
+        margin: 0;
+      }
+      .announce-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+      .info-card {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 1.5rem;
+        padding: 1.2rem;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 160, 190, 0.3);
+        backdrop-filter: blur(4px);
+      }
+      .info-card:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: #ff88bb;
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px -10px rgba(255, 100, 150, 0.3);
+      }
+      .info-card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-left: 4px solid #ff88bb;
+        padding-left: 12px;
+      }
+      .info-card h3 i {
+        color: #ff99bb;
+        font-size: 1.2rem;
+      }
+      .info-card ul {
+        list-style: none;
+        padding-left: 0;
+      }
+      .info-card li {
+        margin: 0.7rem 0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.95rem;
+      }
+      .info-card li i {
+        width: 28px;
+        color: #ff99bb;
+        transition: transform 0.2s;
+      }
+      .info-card li:hover i {
+        transform: scale(1.1);
+      }
+      .link-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(255, 136, 187, 0.2);
+        border-radius: 40px;
+        padding: 0.3rem 1rem;
+        margin: 0.2rem 0;
+        transition: 0.2s;
+        text-decoration: none;
+        color: #ffd9e6;
+        font-weight: 500;
+      }
+      .link-badge i {
+        font-size: 0.9rem;
+      }
+      .link-badge:hover {
+        background: #ff88bb;
+        color: white;
+        transform: translateX(5px);
+      }
+      .divider-glow {
+        height: 2px;
+        background: linear-gradient(90deg, #ff88bb, #ffc0cb, transparent);
+        margin: 1.8rem 0;
+        width: 100%;
+      }
+      .quick-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 1rem;
+      }
+      .quick-btn {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 136, 187, 0.2),
+          rgba(255, 105, 180, 0.1)
+        );
+        border-radius: 60px;
+        padding: 0.6rem 1.4rem;
+        font-weight: 600;
+        transition: 0.2s;
+        border: 1px solid rgba(255, 136, 187, 0.5);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .quick-btn:hover {
+        background: linear-gradient(135deg, #ff88aa, #ff5e8e);
+        border-color: transparent;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px #ff5e8e;
+      }
+      .inline-highlight {
+        background: linear-gradient(120deg, #ff88bb, #ffa0c0);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-weight: 800;
+      }
+      .demo-media {
+        margin-top: 1rem;
+        text-align: center;
+      }
+      .demo-media img,
+      .demo-media video {
+        max-width: 100%;
+        max-height: 280px;
+        border-radius: 1rem;
+        border: 1px solid #ff88bb;
+        box-shadow: 0 0 15px rgba(255, 136, 187, 0.4);
+      }
+      .file-upload-note {
+        font-size: 0.75rem;
+        color: #ffbbcc;
+        margin-top: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="animated-bg"></div>
+
+    <div id="dogLoader" class="dog-loader-overlay">
+      <div class="dog-loader">
+        <i class="fas fa-dog"></i>
+        <i class="fas fa-paw" style="font-size: 2rem; margin-top: 10px"></i>
+        <h2 id="loaderText" style="margin-top: 20px">🐕 Đang xử lý... ☁️</h2>
+      </div>
+    </div>
+
+    <div
+      style="
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(8px);
+        border-radius: 50px;
+        padding: 8px 18px;
+        z-index: 10000;
+        display: flex;
+        gap: 12px;
+      "
+    >
+      <i class="fas fa-music" style="color: #ffb7c7"></i>
+      <span>🎵 Music on :>></span>
+      <i id="playPauseBtn" class="fas fa-play" style="cursor: pointer"></i>
+    </div>
+    <audio id="bgMusic" loop preload="auto">
+      <source
+        src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <nav>
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <div class="logo" onclick="navigateWithLoader('home')">
+          🐾 HuuDatDev Shop
+        </div>
+        <ul
+          class="nav-links"
+          style="display: flex; gap: 0.8rem; list-style: none"
+        >
+          <li><a onclick="navigateWithLoader('home')">🏠 Trang chủ</a></li>
+          <li><a onclick="navigateWithLoader('products')">📦 Sản phẩm</a></li>
+          <li><a onclick="navigateWithLoader('qrlove')">💖 QR Yêu</a></li>
+          <li><a onclick="navigateWithLoader('bank')">💰 Nạp tiền</a></li>
+          <li><a onclick="navigateWithLoader('history')">📜 Lịch sử</a></li>
+          <li><a onclick="navigateWithLoader('admin')">🔑 Admin</a></li>
+        </ul>
+        <div style="display: flex; gap: 0.8rem">
+          <div
+            class="wallet-card"
+            id="walletDisplay"
+            style="display: none"
+            onclick="navigateWithLoader('history')"
+          >
+            <i class="fas fa-coins"></i> <span id="walletAmount">0</span>đ
+          </div>
+          <button
+            class="btn-glow"
+            id="authBtn"
+            onclick="openAuthModal()"
+            style="padding: 0.5rem 1rem; font-size: 0.85rem"
+          >
+            <i class="fas fa-paw"></i> Đăng nhập
+          </button>
+          <button
+            class="btn-glow"
+            id="logoutBtn"
+            style="
+              display: none;
+              background: #6c5b7b;
+              padding: 0.5rem 1rem;
+              font-size: 0.85rem;
+            "
+            onclick="logout()"
+          >
+            Thoát
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main style="padding-top: 110px">
+      <!-- THANH THÔNG BÁO CHUYÊN NGHIỆP -->
+      <div class="big-announce glass">
+        <div class="announce-header">
+          <i class="fas fa-bullhorn"></i>
+          <h2>Chào mừng bạn đến với HuuDatDev Shop</h2>
+        </div>
+
+        <div class="announce-grid">
+          <div class="info-card">
+            <h3><i class="fas fa-code"></i> Dịch vụ nổi bật</h3>
+            <ul>
+              <li>
+                <i class="fas fa-gem"></i> Mã nguồn xịn xò, chất lượng cao
+              </li>
+              <li><i class="fas fa-sync-alt"></i> Cập nhật code liên tục</li>
+              <li>
+                <i class="fas fa-chalkboard-teacher"></i> Web share tutorial VIP
+              </li>
+              <li>
+                <i class="fas fa-chart-line"></i> MMO Studio - Kiếm tiền & tạo
+                website
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3><i class="fas fa-address-card"></i> Kết nối với chúng tôi</h3>
+            <ul style="display: flex; flex-wrap: wrap; gap: 12px">
+              <li>
+                <a
+                  class="link-badge"
+                  href="#"
+                  onclick="window.open('https://www.tiktok.com/@_hdat_16')"
+                  ><i class="fab fa-tiktok"></i> TikTok</a
+                >
+              </li>
+              <li>
+                <a
+                  class="link-badge"
+                  href="#"
+                  onclick="window.open('https://www.facebook.com/dinhhuudat8/')"
+                  ><i class="fab fa-facebook"></i> Facebook</a
+                >
+              </li>
+              <li>
+                <a
+                  class="link-badge"
+                  href="#"
+                  onclick="window.open('https://www.youtube.com/')"
+                  ><i class="fab fa-youtube"></i> YouTube</a
+                >
+              </li>
+              <li>
+                <a
+                  class="link-badge"
+                  href="#"
+                  onclick="
+                    Swal.fire('zalo chat', 'Liên hệ Zalo: 0986327665', 'info')
+                  "
+                  ><i class="fab fa-zalo"></i>Zalo</a
+                >
+              </li>
+            </ul>
+            <div class="divider-glow" style="margin: 1rem 0"></div>
+            <div>
+              <i class="fas fa-qrcode"></i> <strong>Tạo mã QR free:</strong>
+              <a class="link-badge" href="#" onclick="generateQRPopup()"
+                >Tạo ở đây <i class="fas fa-arrow-right"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3><i class="fas fa-gift"></i> Ưu đãi & tiện ích</h3>
+            <ul>
+              <li>
+                <i class="fas fa-link"></i>
+                <strong>Kiếm tiền vượt link:</strong>
+                <a
+                  class="link-badge"
+                  href="#"
+                  onclick="
+                    Swal.fire(
+                      'Link rút gọn VIP',
+                      'https://my.link4m.com/',
+                      'info',
+                    )
+                  "
+                  >LINK RÚT GỌN VIP</a
+                >
+              </li>
+              <li>
+                <i class="fas fa-gift"></i> <strong>Cập nhật kèo FREE</strong>
+                <a
+                  class="link-badge"
+                  href="#"
+                  onclick="
+                    Swal.fire('Kèo Free', 'Cập nhật liên tục tại đây', 'info')
+                  "
+                  >Xem ngay</a
+                >
+              </li>
+              <li>
+                <i class="fas fa-robot"></i> <strong>WEB CHAT AI 24/7</strong>
+                <a
+                  class="link-badge"
+                  href="#"
+                  onclick="Swal.fire('Chat AI', 'Chat với AI 24/7', 'info')"
+                  >Dùng thử</a
+                >
+              </li>
+              <li>
+                <i class="fas fa-heart"></i>
+                <strong>WEB TẠO QR TRÁI TIM</strong>
+                <a
+                  class="link-badge"
+                  href="#"
+                  onclick="navigateWithLoader('qrlove')"
+                  >Tại đây</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="divider-glow"></div>
+        <div class="quick-actions">
+          <div class="quick-btn" onclick="navigateWithLoader('products')">
+            <i class="fas fa-store"></i> Khám phá sản phẩm
+          </div>
+          <div class="quick-btn" onclick="navigateWithLoader('bank')">
+            <i class="fas fa-coins"></i> Nạp tiền ngay
+          </div>
+          <div
+            class="quick-btn"
+            onclick="window.open('https://www.facebook.com/dinhhuudat8/')"
+          >
+            <i class="fab fa-facebook-messenger"></i> Hỗ trợ 24/7
+          </div>
+        </div>
+      </div>
+
+      <div
+        id="homeSection"
+        class="glass"
+        style="
+          max-width: 1300px;
+          margin: 0 auto 2rem;
+          padding: 2rem;
+          text-align: center;
+        "
+      >
+        <h1
+          style="
+            font-family: &quot;Fredoka One&quot;;
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #fff0f5, #ffc0cb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+          "
+        >
+          ❄️ Huu Dat Dev Shop MMO ❄️
+        </h1>
+        <p style="font-size: 1.3rem; margin: 1rem 0">
+          ☁️ Nơi chia sẻ code giá rẻ & tài liệu lập trình chất lượng ☁️
+        </p>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+          "
+        >
+          <div
+            class="btn-glow"
+            style="padding: 0.5rem 1.2rem"
+            onclick="window.open('https://www.facebook.com/dinhhuudat8/')"
+          >
+            <i class="fab fa-facebook"></i> Facebook
+          </div>
+          <div
+            class="btn-glow"
+            style="padding: 0.5rem 1.2rem"
+            onclick="copyZalo()"
+          >
+            <i class="fab fa-zalo"></i> Zalo 0986327665
+          </div>
+        </div>
+      </div>
+
+      <div style="max-width: 600px; margin: 0 auto 1rem">
+        <div class="glass" style="display: flex; padding: 0.3rem">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Tìm kiếm code, tool, web..."
+            style="
+              flex: 1;
+              background: none;
+              border: none;
+              padding: 12px;
+              color: white;
+            "
+          />
+          <button class="btn-glow" onclick="searchProductsWithLoader()">
+            <i class="fas fa-search"></i> Tìm
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="categoryFilters"
+        style="
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 12px;
+          margin: 1rem auto;
+        "
+      ></div>
+
+      <section id="products" style="padding: 2rem">
+        <div
+          class="section-container"
+          style="max-width: 1400px; margin: 0 auto"
+        >
+          <h2
+            class="glass section-title"
+            style="
+              text-align: center;
+              padding: 0.8rem;
+              width: fit-content;
+              margin: 0 auto;
+            "
+          >
+            😘 Bộ Sản Phẩm Code & Khóa Lập Trình Khi Nhấn Xác Mua Sản Phẩm Hãy
+            Đợi Trong Giây Lát Để Load SP(●'◡'●)
+          </h2>
+          <div class="products-grid" id="productsGrid"></div>
+        </div>
+      </section>
+
+      <section id="qrlove" style="padding: 2rem">
+        <div
+          class="glass"
+          style="
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+          "
+        >
+          <h3 class="section-title">
+            <i class="fas fa-heart" style="color: #ff88bb"></i> TẠO QR HÌNH TRÁI
+            TIM
+          </h3>
+          <input
+            id="qrHeartContent"
+            placeholder="Nhập link hoặc lời nhắn yêu thương..."
+            class="glass"
+            style="width: 100%; margin: 1rem 0"
+          />
+          <button class="btn-glow" onclick="generateHeartQR()">
+            <i class="fas fa-qrcode"></i> Tạo QR Cute
+          </button>
+          <div id="qrHeartResult" style="display: none; margin-top: 1rem">
+            <div id="qrCodeContainer"></div>
+            <button class="btn-glow" onclick="downloadHeartQR()">Tải QR</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="bank" style="padding: 2rem">
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1100px;
+            margin: auto;
+          "
+        >
+          <div class="glass" style="padding: 1.8rem">
+            <h3>🏦 THÔNG TIN NẠP</h3>
+            <p>
+              Ngân hàng: BIDV<br />Chủ TK: ĐINH HỮU ĐẠT<br />Số TK:
+              8826353645<br />Nội dung: NAP + mã giao dịch<br />💬 Nếu tiền chưa
+              vào liên hệ shop ngay nhé<br />📌 Shop nhận làm các dịch vụ liên
+              quan mxh
+            </p>
+          </div>
+          <div class="glass" style="padding: 1.8rem">
+            <img
+              src="https://img.vietqr.io/image/BIDV-8826353645-compact.png"
+              width="140"
+              style="margin-bottom: 1rem"
+            /><input
+              id="depositAmount"
+              placeholder="Số tiền (VNĐ)"
+              type="number"
+            /><input id="depositPhone" placeholder="Số điện thoại" /><button
+              class="btn-glow"
+              onclick="requestDepositWithLoader()"
+            >
+              Gửi yêu cầu nạp
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="history" style="padding: 2rem">
+        <div
+          class="glass"
+          style="max-width: 1000px; margin: auto; padding: 2rem"
+        >
+          <h3 class="section-title">📜 LỊCH SỬ MUA HÀNG VÀ TẢI SẢN PHẨM</h3>
+          <div id="historyList"></div>
+        </div>
+      </section>
+
+      <section id="adminPanel" style="display: none; padding: 2rem">
+        <div
+          class="glass"
+          style="padding: 2rem; max-width: 1200px; margin: auto"
+        >
+          <h3>🔑 ADMIN PANEL (Quản trị đám mây)</h3>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem">
+            <input id="prodName" placeholder="Tên sản phẩm" /><input
+              id="prodPrice"
+              placeholder="Giá (VNĐ)"
+              type="number"
+            /><select id="prodCategory">
+              <option>python</option>
+              <option>website</option>
+              <option>love</option>
+              <option>qrlove</option>
+              <option>card</option></select
+            ><input
+              id="prodIcon"
+              placeholder="Icon (ex: fab fa-python)"
+              value="fas fa-code"
+            /><textarea id="prodDesc" placeholder="Mô tả ngắn"></textarea
+            ><input
+              id="prodDownloadLink"
+              placeholder="🔗 Link tải (Google Drive, Mediafire...)"
+            />
+            <div>
+              <label style="font-weight: 600"
+                >📁 Demo (tải ảnh/video lên, tối đa 1GB):</label
+              ><input type="file" id="prodDemoFile" accept="image/*,video/*" />
+              <div class="file-upload-note">
+                <i class="fas fa-cloud-upload-alt"></i> Chọn file ảnh/video
+                (dung lượng < 1GB) để làm demo thay vì link
+              </div>
+            </div>
+          </div>
+          <button
+            class="btn-glow"
+            style="margin-top: 1rem"
+            onclick="addProductWithLoader()"
+          >
+            ➕ Thêm sản phẩm</button
+          ><button
+            class="btn-glow"
+            style="margin-top: 0.5rem"
+            onclick="checkProductsList()"
+          >
+            📋 Kiểm tra sản phẩm
+          </button>
+          <div
+            id="adminProductsGrid"
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+              gap: 1rem;
+              margin-top: 2rem;
+            "
+          ></div>
+          <div>
+            <h3>⏳ Giao dịch chờ duyệt</h3>
+            <div id="pendingTransactions"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>
+        🐕 HuuDatDev — Shop mã nguồn rẻ nhất hiện nay liên hệ nếu có những gì
+        thắc mắc
+      </p>
+      <div style="margin-top: 1rem">
+        <i class="fas fa-heart" style="color: #ff88bb"></i> Made with love for
+        winter <i class="fas fa-snowflake"></i>
+      </div>
+    </footer>
+
+    <div id="authModal" class="modal">
+      <div class="modal-content">
+        <div style="display: flex; justify-content: space-between">
+          <h3>🐩 WINTER ACCESS</h3>
+          <button
+            onclick="closeAuthModal()"
+            style="background: none; border: none; font-size: 2rem"
+          >
+            &times;
+          </button>
+        </div>
+        <div style="display: flex; gap: 1rem; margin: 1rem 0">
+          <button class="btn-glow" onclick="switchAuth('login')">
+            ĐĂNG NHẬP</button
+          ><button class="btn-glow" onclick="switchAuth('register')">
+            ĐĂNG KÝ
+          </button>
+        </div>
+        <div id="loginForm">
+          <div id="loginError" class="error-msg" style="display: none"></div>
+          <input id="loginUsername" placeholder="Tên đăng nhập" /><input
+            id="loginPassword"
+            type="password"
+            placeholder="Mật khẩu"
+          /><button class="btn-glow" onclick="login()">Đăng nhập</button>
+        </div>
+        <div id="registerForm" style="display: none">
+          <div id="registerError" class="error-msg" style="display: none"></div>
+          <input id="regUsername" placeholder="Tên đăng nhập" /><input
+            id="regEmail"
+            placeholder="Email"
+          /><input
+            id="regPassword"
+            type="password"
+            placeholder="Mật khẩu"
+          /><input
+            id="regConfirm"
+            type="password"
+            placeholder="Xác nhận mật khẩu"
+          /><button class="btn-glow" onclick="register()">
+            Đăng ký (+2000đ)
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="buyModal" class="modal">
+      <div class="modal-content">
+        <h3 id="buyProductName"></h3>
+        <p id="buyProductPrice" style="font-size: 2rem"></p>
+        <p>Số dư: <strong id="currentBalance">0</strong>đ</p>
+        <button class="btn-glow" onclick="confirmBuyWithLoader()">
+          Xác nhận mua</button
+        ><button class="btn-glow" onclick="closeBuyModal()">Hủy</button>
+      </div>
+    </div>
+    <div id="demoModal" class="modal">
+      <div class="modal-content">
+        <div style="display: flex; justify-content: space-between">
+          <h3>✨ Xem trước sản phẩm</h3>
+          <button
+            onclick="closeDemoModal()"
+            style="background: none; border: none; font-size: 1.8rem"
+          >
+            &times;
+          </button>
+        </div>
+        <div
+          id="demoContent"
+          class="glass"
+          style="padding: 1.5rem; margin: 1rem 0; text-align: center"
+        ></div>
+        <div id="demoMediaContainer" class="demo-media"></div>
+        <button class="btn-glow" onclick="closeDemoModal()">Đóng</button>
+      </div>
+    </div>
+
+    <div
+      class="chatbot-toggle-btn"
+      style="
+        position: fixed;
+        bottom: 100px;
+        right: 20px;
+        width: 55px;
+        height: 55px;
+        background: #ff88bb;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10001;
+        box-shadow: 0 0 15px #ff88bb;
+      "
+    >
+      <i class="fas fa-comment-dots fa-2x"></i>
+    </div>
+    <div class="chatbot-widget" id="chatbotWidget">
+      <div class="chatbot-window">
+        <div
+          class="chatbot-header"
+          style="
+            padding: 12px;
+            background: #ff88bb20;
+            display: flex;
+            justify-content: space-between;
+          "
+        >
+          <span><i class="fas fa-dog"></i> WinterBot AI</span
+          ><button
+            id="closeChatbotBtn"
+            style="background: none; border: none; color: white"
+          >
+            ✖️
+          </button>
+        </div>
+        <div
+          id="chatbotMessages"
+          style="height: 300px; overflow-y: auto; padding: 12px"
+        ></div>
+        <div
+          id="suggestionButtons"
+          style="display: flex; flex-wrap: wrap; gap: 6px; padding: 8px"
+        ></div>
+        <div style="display: flex">
+          <input
+            id="chatbotInput"
+            placeholder="Hỏi gì về shop..."
+            style="flex: 1; border-radius: 0 0 0 1.5rem"
+          /><button
+            id="sendChatbotBtn"
+            class="btn-glow"
+            style="border-radius: 0 0 1.5rem 0"
+          >
+            Gửi
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // --- MOCK DATA & GLOBAL APP (giữ nguyên logic chỉ sửa font chữ hiển thị) ---
+      let currentUser = null;
+      let products = [];
+      let categories = ["all", "python", "website", "love", "qrlove", "card"];
+      let currentFilter = "all";
+      let currentDemoProduct = null;
+      let qrCodeInstance = null;
+
+      function showLoader(text = "🐕 Đang xử lý... ☁️") {
+        document.getElementById("loaderText").innerText = text;
+        document.getElementById("dogLoader").classList.add("active");
+      }
+      function hideLoader() {
+        document.getElementById("dogLoader").classList.remove("active");
+      }
+      function showToast(msg, icon = "success") {
+        Swal.fire({
+          toast: true,
+          position: "top-end",
+          showConfirmButton: false,
+          timer: 2000,
+          icon: icon,
+          title: msg,
+        });
+      }
+
+      function saveData() {
+        localStorage.setItem("winter_products", JSON.stringify(products));
+        if (currentUser)
+          localStorage.setItem("winter_user", JSON.stringify(currentUser));
+        else localStorage.removeItem("winter_user");
+      }
+      function loadData() {
+        let p = localStorage.getItem("winter_products");
+        if (p) products = JSON.parse(p);
+        else
+          products = [
+            {
+              id: "1",
+              name: "Code Python AutoTool",
+              price: 50000,
+              category: "python",
+              icon: "fab fa-python",
+              desc: "Tool auto like, comment",
+              downloadLink: "https://drive.google.com/",
+              demoFile: "",
+            },
+            {
+              id: "2",
+              name: "Web MMO Bán Hàng",
+              price: 120000,
+              category: "website",
+              icon: "fas fa-globe",
+              desc: "Full source code react",
+              downloadLink: "https://drive.google.com/",
+              demoFile: "",
+            },
+          ];
+        let u = localStorage.getItem("winter_user");
+        if (u) currentUser = JSON.parse(u);
+        updateUI();
+        renderProducts();
+        renderFilters();
+      }
+      function updateUI() {
+        let walletSpan = document.getElementById("walletAmount");
+        let authBtn = document.getElementById("authBtn");
+        let logoutBtn = document.getElementById("logoutBtn");
+        let walletDiv = document.getElementById("walletDisplay");
+        if (currentUser) {
+          walletSpan.innerText = currentUser.wallet || 0;
+          authBtn.style.display = "none";
+          logoutBtn.style.display = "inline-block";
+          walletDiv.style.display = "flex";
+        } else {
+          authBtn.style.display = "inline-block";
+          logoutBtn.style.display = "none";
+          walletDiv.style.display = "none";
+        }
+        if (currentUser && currentUser.isAdmin)
+          document.getElementById("adminPanel").style.display = "block";
+        else document.getElementById("adminPanel").style.display = "none";
+        renderHistory();
+      }
+      function renderProducts() {
+        let grid = document.getElementById("productsGrid");
+        let filtered =
+          currentFilter === "all"
+            ? products
+            : products.filter((p) => p.category === currentFilter);
+        let search = document.getElementById("searchInput").value.toLowerCase();
+        if (search)
+          filtered = filtered.filter(
+            (p) =>
+              p.name.toLowerCase().includes(search) ||
+              p.desc.toLowerCase().includes(search),
+          );
+        grid.innerHTML = filtered
+          .map(
+            (p) =>
+              `<div class="product-card" onclick="showBuyModal('${p.id}')"><div style="display:flex;align-items:center;gap:10px;"><i class="${p.icon}" style="font-size:2rem"></i><h3>${p.name}</h3></div><p>💰 ${p.price.toLocaleString()}đ</p><p>${p.desc.substring(0, 60)}...</p><div class="btn-glow" style="display:inline-block;margin-top:10px;padding:0.4rem 1rem" onclick="event.stopPropagation();showDemoProduct('${p.id}')">👁️ Xem demo</div></div>`,
+          )
+          .join("");
+      }
+      function renderFilters() {
+        let container = document.getElementById("categoryFilters");
+        container.innerHTML = categories
+          .map(
+            (cat) =>
+              `<button class="filter-btn ${currentFilter === cat ? "active" : ""}" onclick="setFilter('${cat}')">${cat.toUpperCase()}</button>`,
+          )
+          .join("");
+      }
+      function setFilter(cat) {
+        currentFilter = cat;
+        renderProducts();
+        renderFilters();
+      }
+      function showBuyModal(id) {
+        if (!currentUser) {
+          openAuthModal();
+          showToast("Vui lòng đăng nhập!", "warning");
+          return;
+        }
+        let p = products.find((x) => x.id === id);
+        if (p) {
+          document.getElementById("buyProductName").innerText = p.name;
+          document.getElementById("buyProductPrice").innerHTML =
+            p.price.toLocaleString() + "đ";
+          document.getElementById("currentBalance").innerText =
+            currentUser.wallet;
+          window.buyTargetId = id;
+          document.getElementById("buyModal").style.display = "flex";
+        }
+      }
+      function closeBuyModal() {
+        document.getElementById("buyModal").style.display = "none";
+      }
+      function confirmBuyWithLoader() {
+        showLoader("🛒 Đang xử lý giao dịch...");
+        setTimeout(() => {
+          let p = products.find((x) => x.id === window.buyTargetId);
+          if (currentUser.wallet >= p.price) {
+            currentUser.wallet -= p.price;
+            if (!currentUser.purchased) currentUser.purchased = [];
+            currentUser.purchased.push({
+              productId: p.id,
+              productName: p.name,
+              price: p.price,
+              date: new Date().toISOString(),
+              downloadLink: p.downloadLink,
+            });
+            saveData();
+            updateUI();
+            renderHistory();
+            closeBuyModal();
+            showToast(`Mua thành công ${p.name}! Kiểm tra lịch sử để tải.`);
+          } else {
+            showToast("Số dư không đủ!", "error");
+          }
+          hideLoader();
+        }, 800);
+      }
+      function renderHistory() {
+        let container = document.getElementById("historyList");
+        if (!currentUser || !currentUser.purchased) {
+          container.innerHTML =
+            "<div class='glass' style='padding:1rem'>Chưa có giao dịch nào</div>";
+          return;
+        }
+        container.innerHTML = currentUser.purchased
+          .map(
+            (h) =>
+              `<div class='history-item'><div><i class='fas fa-download'></i> ${h.productName} - ${h.price.toLocaleString()}đ<br/><small>${new Date(h.date).toLocaleString()}</small></div><button class='download-btn' onclick='downloadProduct("${h.downloadLink}","${h.productName}")'><i class='fas fa-cloud-download-alt'></i> Tải ngay</button></div>`,
+          )
+          .join("");
+      }
+      function downloadProduct(link, name) {
+        if (link) window.open(link, "_blank");
+        else showToast("Link tải chưa có!", "error");
+      }
+      function openAuthModal() {
+        document.getElementById("authModal").style.display = "flex";
+      }
+      function closeAuthModal() {
+        document.getElementById("authModal").style.display = "none";
+      }
+      function switchAuth(type) {
+        let login = document.getElementById("loginForm");
+        let reg = document.getElementById("registerForm");
+        if (type === "login") {
+          login.style.display = "block";
+          reg.style.display = "none";
+        } else {
+          login.style.display = "none";
+          reg.style.display = "block";
+        }
+      }
+      function login() {
+        let user = document.getElementById("loginUsername").value;
+        let pass = document.getElementById("loginPassword").value;
+        let stored = localStorage.getItem("winter_user");
+        if (stored) {
+          let u = JSON.parse(stored);
+          if (u.username === user && u.password === pass) {
+            currentUser = u;
+            saveData();
+            updateUI();
+            closeAuthModal();
+            showToast("Đăng nhập thành công!");
+            return;
+          }
+        }
+        showToast("Sai tài khoản hoặc mật khẩu", "error");
+      }
+      function register() {
+        let user = document.getElementById("regUsername").value;
+        let email = document.getElementById("regEmail").value;
+        let pwd = document.getElementById("regPassword").value;
+        let cf = document.getElementById("regConfirm").value;
+        if (!user || !email || !pwd)
+          return showToast("Điền đủ thông tin", "error");
+        if (pwd !== cf) return showToast("Mật khẩu không khớp", "error");
+        if (localStorage.getItem("winter_user")) {
+          let u = JSON.parse(localStorage.getItem("winter_user"));
+          if (u.username === user) return showToast("Tên đã tồn tại", "error");
+        }
+        let newUser = {
+          username: user,
+          email: email,
+          password: pwd,
+          wallet: 2000,
+          purchased: [],
+          isAdmin: user === "admin",
+        };
+        currentUser = newUser;
+        saveData();
+        updateUI();
+        closeAuthModal();
+        showToast("Đăng ký thành công +2000đ!");
+      }
+      function logout() {
+        currentUser = null;
+        localStorage.removeItem("winter_user");
+        updateUI();
+        showToast("Đã đăng xuất");
+      }
+      function showDemoProduct(id) {
+        let p = products.find((x) => x.id === id);
+        if (p) {
+          currentDemoProduct = p;
+          let demoHtml = `<strong>${p.name}</strong><br/>${p.desc}<br/>💰 ${p.price.toLocaleString()}đ`;
+          document.getElementById("demoContent").innerHTML = demoHtml;
+          let mediaDiv = document.getElementById("demoMediaContainer");
+          if (p.demoFile && p.demoFile.startsWith("data:")) {
+            if (p.demoFile.startsWith("data:image"))
+              mediaDiv.innerHTML = `<img src="${p.demoFile}" alt="demo"/>`;
+            else if (p.demoFile.startsWith("data:video"))
+              mediaDiv.innerHTML = `<video controls src="${p.demoFile}"></video>`;
+            else mediaDiv.innerHTML = `<p>Demo không hiển thị được</p>`;
+          } else mediaDiv.innerHTML = `<p>Không có file demo</p>`;
+          document.getElementById("demoModal").style.display = "flex";
+        }
+      }
+      function closeDemoModal() {
+        document.getElementById("demoModal").style.display = "none";
+      }
+      function generateHeartQR() {
+        let content = document.getElementById("qrHeartContent").value;
+        if (!content) return showToast("Nhập nội dung", "warning");
+        document.getElementById("qrHeartResult").style.display = "block";
+        document.getElementById("qrCodeContainer").innerHTML = "";
+        new QRCode(document.getElementById("qrCodeContainer"), {
+          text: content,
+          width: 200,
+          height: 200,
+        });
+        showToast("Đã tạo QR tim!");
+      }
+      function downloadHeartQR() {
+        let canvas = document.querySelector("#qrCodeContainer canvas");
+        if (canvas) {
+          let link = document.createElement("a");
+          link.download = "heart_qr.png";
+          link.href = canvas.toDataURL();
+          link.click();
+        } else showToast("Chưa có QR", "error");
+      }
+      function generateQRPopup() {
+        Swal.fire({
+          title: "Tạo QR nhanh",
+          input: "text",
+          inputPlaceholder: "Nhập link hoặc text",
+          showCancelButton: true,
+        }).then((res) => {
+          if (res.value) {
+            Swal.fire({
+              html: `<div id="tempQR"></div>`,
+              didOpen: () => {
+                new QRCode(document.getElementById("tempQR"), res.value);
+              },
+            });
+          }
+        });
+      }
+      function copyZalo() {
+        navigator.clipboard.writeText("0986327665");
+        showToast("Đã copy số Zalo");
+      }
+      function navigateWithLoader(section) {
+        showLoader("🚀 Đang chuyển hướng...");
+        setTimeout(() => {
+          let el = document.getElementById(section);
+          if (el) el.scrollIntoView({ behavior: "smooth" });
+          hideLoader();
+        }, 300);
+      }
+      function searchProductsWithLoader() {
+        showLoader("🔍 Tìm kiếm...");
+        setTimeout(() => {
+          renderProducts();
+          hideLoader();
+        }, 300);
+      }
+      function addProductWithLoader() {
+        let name = document.getElementById("prodName").value;
+        let price = parseInt(document.getElementById("prodPrice").value);
+        let category = document.getElementById("prodCategory").value;
+        let icon = document.getElementById("prodIcon").value;
+        let desc = document.getElementById("prodDesc").value;
+        let link = document.getElementById("prodDownloadLink").value;
+        let fileInput = document.getElementById("prodDemoFile");
+        let demoData = "";
+        if (fileInput.files.length) {
+          let reader = new FileReader();
+          reader.onload = function (e) {
+            demoData = e.target.result;
+            let newId = Date.now().toString();
+            products.push({
+              id: newId,
+              name,
+              price,
+              category,
+              icon,
+              desc,
+              downloadLink: link,
+              demoFile: demoData,
+            });
+            saveData();
+            renderProducts();
+            showToast("Thêm sản phẩm thành công!");
+          };
+          reader.readAsDataURL(fileInput.files[0]);
+        } else {
+          let newId = Date.now().toString();
+          products.push({
+            id: newId,
+            name,
+            price,
+            category,
+            icon,
+            desc,
+            downloadLink: link,
+            demoFile: "",
+          });
+          saveData();
+          renderProducts();
+          showToast("Thêm sản phẩm thành công!");
+        }
+      }
+      function checkProductsList() {
+        renderProducts();
+        showToast("Đã làm mới danh sách");
+      }
+      function requestDepositWithLoader() {
+        let amount = document.getElementById("depositAmount").value;
+        let phone = document.getElementById("depositPhone").value;
+        if (!amount || amount <= 0) return showToast("Nhập số tiền", "error");
+        showLoader("⏳ Xác nhận gửi yêu cầu nạp...");
+        setTimeout(() => {
+          showToast(`Yêu cầu nạp ${amount}đ đã gửi! Admin sẽ xử lý.`, "info");
+          hideLoader();
+        }, 1000);
+      }
+
+      // chatbot basic
+      let chatOpen = false;
+      document.querySelector(".chatbot-toggle-btn").onclick = () => {
+        let w = document.getElementById("chatbotWidget");
+        w.style.display = w.style.display === "none" ? "block" : "none";
+      };
+      document.getElementById("closeChatbotBtn").onclick = () => {
+        document.getElementById("chatbotWidget").style.display = "none";
+      };
+      document.getElementById("sendChatbotBtn").onclick = () => {
+        let inp = document.getElementById("chatbotInput");
+        let msg = inp.value.trim();
+        if (!msg) return;
+        let box = document.getElementById("chatbotMessages");
+        box.innerHTML += `<div><b>Bạn:</b> ${msg}</div>`;
+        setTimeout(() => {
+          box.innerHTML += `<div><b>Bot:</b> Cảm ơn bạn! Hãy liên hệ FB để được hỗ trợ chi tiết.</div>`;
+          box.scrollTop = box.scrollHeight;
+        }, 300);
+        inp.value = "";
+      };
+
+      // music player
+      let music = document.getElementById("bgMusic");
+      let playBtn = document.getElementById("playPauseBtn");
+      playBtn.onclick = () => {
+        if (music.paused) {
+          music.play();
+          playBtn.className = "fas fa-pause";
+        } else {
+          music.pause();
+          playBtn.className = "fas fa-play";
+        }
+      };
+
+      loadData();
+      setInterval(() => {
+        if (Math.random() > 0.98) {
+          let heart = document.createElement("div");
+          heart.className = "floating-heart";
+          heart.innerHTML = "❤️";
+          heart.style.left = Math.random() * window.innerWidth + "px";
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 6000);
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>
